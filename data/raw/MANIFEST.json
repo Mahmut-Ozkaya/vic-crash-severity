@@ -1,0 +1,50 @@
+{
+  "accident": {
+    "url": "https://opendata.transport.vic.gov.au/dataset/bb77800e-1857-4edc-bf9e-e188437a1c8e/resource/20772c1a-8b19-424a-a733-eb84f725f611/download/accident.csv",
+    "file": "accident.csv",
+    "bytes": 34673139,
+    "sha256": "a5193f0d2776fd14eb3da0cf5e70ec0f1082c8b85e963ba03e7a3b5ceff297a1",
+    "downloaded_at": "2026-11-01T11:15:58+00:00",
+    "note": "downloaded manually in the browser"
+  },
+  "person": {
+    "url": "https://opendata.transport.vic.gov.au/dataset/bb77800e-1857-4edc-bf9e-e188437a1c8e/resource/60c8fc0c-2806-40f3-bb33-5c52691120e8/download/person.csv",
+    "file": "person.csv",
+    "bytes": 29087182,
+    "sha256": "616915836fd61b70980b22e58533f585166e7426078c0b567912e7f7376c2c3d",
+    "downloaded_at": "2026-11-01T11:16:07+00:00",
+    "note": "downloaded manually in the browser"
+  },
+  "vehicle": {
+    "url": "https://opendata.transport.vic.gov.au/dataset/bb77800e-1857-4edc-bf9e-e188437a1c8e/resource/6d0b21f7-583a-4991-a168-f15a70c13ec4/download/vehicle.csv",
+    "file": "vehicle.csv",
+    "bytes": 47107421,
+    "sha256": "c8748fbd5975821efbc47ebc67ba511a0a714b7889e1e2759620ece740a88e7b",
+    "downloaded_at": "2026-11-01T11:16:40+00:00",
+    "note": "downloaded manually in the browser"
+  },
+  "node": {
+    "url": "https://opendata.transport.vic.gov.au/dataset/bb77800e-1857-4edc-bf9e-e188437a1c8e/resource/466fd3b5-201b-42b5-b10d-e926324fa215/download/node.csv",
+    "file": "node.csv",
+    "bytes": 51507115,
+    "sha256": "e057d60df0ac6ddd89519e1f1a91240c02086094dc0da8af56526311a8dd3795",
+    "downloaded_at": "2026-11-01T11:16:43+00:00",
+    "note": "downloaded manually in the browser"
+  },
+  "road_surface_cond": {
+    "url": "https://opendata.transport.vic.gov.au/dataset/bb77800e-1857-4edc-bf9e-e188437a1c8e/resource/17965f05-2dda-4351-b32c-67038c74b6b3/download/road_surface_cond.csv",
+    "file": "road_surface_cond.csv",
+    "bytes": 4489961,
+    "sha256": "c4d7128a782045fa53ca3cebc943a040eaa0175d8e01c9a0fa88d7aee4dd62ba",
+    "downloaded_at": "2026-11-01T11:16:15+00:00",
+    "note": "downloaded manually in the browser"
+  },
+  "atmospheric_cond": {
+    "url": "https://opendata.transport.vic.gov.au/dataset/bb77800e-1857-4edc-bf9e-e188437a1c8e/resource/27986d89-f1fd-4f35-880a-d5be0deaa741/download/atmospheric_cond.csv",
+    "file": "atmospheric_cond.csv",
+    "bytes": 5052707,
+    "sha256": "6429eafacade8edb38356dcc69ae996f699c0bb205a092528e24d34ddd16e42b",
+    "downloaded_at": "2026-11-01T11:16:39+00:00",
+    "note": "downloaded manually in the browser"
+  }
+}

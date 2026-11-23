@@ -1,0 +1,27 @@
+# Data: too big for git; re-create with `crashrisk download` + `crashrisk build-db`
+data/raw/*
+data/processed/*
+data/fake/*
+!data/**/.gitkeep
+!data/raw/MANIFEST.json
+
+# Fitted models and demo outputs
+models/*
+!models/.gitkeep
+reports/demo/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
