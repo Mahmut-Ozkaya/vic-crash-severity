@@ -25,3 +25,8 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+PLAN.md
+dataquality.txt
+02_model_with_checks.ipynb
+notebooks/Untitled.ipynb

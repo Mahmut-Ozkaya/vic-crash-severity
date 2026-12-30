@@ -2,8 +2,6 @@
 
 **SQL + machine learning on 10+ years of open government crash data.** Which conditions make an injury crash more likely to be fatal or seriously injuring?
 
-> **Status: work in progress.** The pipeline is built; analysis and write-up are underway. Delete this line when you finish. Sections marked `TODO` are for you to fill in from your own results.
-
 ---
 
 ## Key findings
@@ -40,8 +38,12 @@ Gradient boosting did best, with a PR-AUC of 0.527 against a base rate of 0.346.
 
 Tables used: `accident` (one row per crash), `person`, `vehicle`, `node` (location), `road_surface_cond`, `atmospheric_cond`. The exact snapshot analysed is recorded in `data/raw/MANIFEST.json` (download date and SHA-256 of each file).
 
-<!-- TODO: add the data-quality numbers from sql/analysis/08_data_quality.sql:
-rows loaded, duplicates removed, rows dropped and why. -->
+Data quality (from `sql/analysis/08_data_quality.sql`):
+
+- 202,297 crashes loaded, with no duplicates. 4 non-injury crashes were dropped, leaving 202,293.
+- 200,093 crashes had more than one location row, so one was kept for each. Where the area type disagreed (3,148 crashes), the more urban one was used.
+- 7.5% of crashes have no usable speed limit. They are kept, and the models handle the gap.
+- Seatbelt or helmet use is not known for 130,820 people.
 
 ## Approach
 
@@ -59,7 +61,7 @@ rows loaded, duplicates removed, rows dropped and why. -->
 Requires Python 3.10+.
 
 ```bash
-git clone https://github.com/<your-username>/vic-crash-severity.git
+git clone https://github.com/Mahmut-Ozkaya/vic-crash-severity.git
 cd vic-crash-severity
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -97,21 +99,23 @@ pytest                             # 20 tests, run on synthetic data
 │   └── cli.py            # `crashrisk` command
 ├── notebooks/            # 01 explore, 02 model analysis
 ├── dashboard/            # Streamlit app + Power BI guide
-├── reports/              # generated metrics/figures + findings.md (your write-up)
-├── tests/                # pytest suite (runs in CI on every push)
+├── reports/              # generated metrics/figures + findings.md (write-up)
+├── tests/                # pytest suite
 └── data/                 # raw/processed data (git-ignored)
 ```
 
 ## Limitations
 
-<!-- TODO: your 3-5 most important limitations, e.g. police-reported crashes only;
-no exposure data (traffic volume), so this models severity GIVEN a crash, not crash risk;
-possible recording bias in restraint use; temporal drift (COVID years). -->
+1. **No exposure data.** There are no traffic volumes or kilometres travelled, so this shows how serious crashes are, not how likely they are.
+2. **Missing causes.** Alcohol, fatigue and actual travel speed are not in the data used.
+3. **Uneven recording.** Seatbelt or helmet use is unknown for about 131,000 people, and light condition is unknown more often in minor crashes (3.7%) than serious ones (1.2%).
+4. **Possible change over time.** The 2017–18 drop in minor crashes may be a recording change. I have not confirmed this with the publisher.
+5. **Associations only.** The model cannot show what causes a crash to be serious.
 
 ## Next steps
 
-<!-- TODO: e.g. join ABS population by LGA for per-capita rates; add traffic-signal
-volume data; SHAP explanations; recall-targeted threshold for a screening use case. -->
+1. Check the 2017–18 change against the publisher's data dictionary and release notes.
+2. Add traffic volumes to compare crash risk between areas, not just severity.
 
 ---
 
