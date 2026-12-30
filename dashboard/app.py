@@ -120,7 +120,7 @@ st.caption(
     "Injury crashes reported to Victoria Police. "
     "Source: Victoria Road Crash Data, Department of Transport and Planning (CC BY 4.0)."
 )
-explore, findings = st.tabs(["Explore the data", "Findings and method"])
+explore, findings, tools = st.tabs(["Explore the data", "Findings and method", "Tools used"])
 
 # Drawn first so it still shows when the filters match nothing.
 with findings:
@@ -132,6 +132,11 @@ with findings:
         f"[modelling notebook]({REPO}/blob/main/notebooks/02_model.ipynb) · "
         f"[code]({REPO})"
     )
+
+# Shows the README's Tools section, so there is one copy to keep up to date.
+with tools:
+    readme = (config.PROJECT_ROOT / "README.md").read_text(encoding="utf-8")
+    st.markdown(readme.split("\n## Tools\n", 1)[1].split("\n## ", 1)[0])
 
 with explore:
     if f.empty:
@@ -193,7 +198,7 @@ with explore:
         pts = pts.sample(20_000, random_state=0)
     st.map(pts, size=20, zoom=6, color="#e4572e40")
 
-    with st.expander("Top LGAs by fatal/serious crashes"):
+    with st.expander("Top local government areas (LGAs) by fatal/serious crashes"):
         top = (
             f.groupby("lga_name", as_index=False)
             .agg(fatal_or_serious=("serious", "sum"), crashes=("serious", "size"))

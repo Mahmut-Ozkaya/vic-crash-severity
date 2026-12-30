@@ -1,6 +1,6 @@
 # What makes a Victorian road crash serious?
 
-**[Live dashboard](https://vic-crash-severity.streamlit.app)** · [Full findings](reports/findings.md)
+**[Live dashboard](https://vic-crash-severity.streamlit.app)** · [Full findings](reports/findings.md) · [Tools](#tools)
 
 **SQL + machine learning on 10+ years of open government crash data.** Which conditions make an injury crash more likely to be fatal or seriously injuring?
 
@@ -22,6 +22,12 @@
 
 Trained on crashes up to 2020, decision threshold tuned on 2021–22, evaluated on 2023 onwards (a temporal split: the model is always tested on years it has never seen).
 
+What the scores mean:
+
+- **ROC-AUC** (area under the receiver operating characteristic curve): the chance that the model ranks a random serious crash above a random minor one. 0.5 is guessing.
+- **PR-AUC** (area under the precision-recall curve): how well it finds serious crashes without too many false alarms. Guessing scores the base rate, 0.346.
+- **Recall:** the share of serious crashes it catches. **Precision:** the share of flagged crashes that really were serious.
+
 | model | ROC-AUC | PR-AUC | recall | precision |
 |---|---:|---:|---:|---:|
 | baseline (base rate) | 0.500 | 0.346 | 1.000 | 0.346 |
@@ -34,9 +40,9 @@ Gradient boosting did best, with a PR-AUC of 0.527 against a base rate of 0.346.
 
 **[Open the live dashboard](https://vic-crash-severity.streamlit.app)**
 
-[![Dashboard](reports/figures/dashboard.png)](https://vic-crash-severity.streamlit.app)
+[![Recording of the dashboard being filtered. Click to open the live version.](reports/figures/dashboard.gif)](https://vic-crash-severity.streamlit.app)
 
-The dashboard has two tabs: one to filter and explore the crashes, and one with the full findings. It runs from a small extract in this repo (`dashboard/crashes.parquet`), so it works without downloading the raw data.
+*Click the recording to use the dashboard yourself.* It has three tabs: explore the crashes, read the full findings, and see the tools used. It runs from a small extract in this repo (`dashboard/crashes.parquet`), so it works without downloading the raw data.
 
 More detail: [full findings](reports/findings.md) · [data exploration](notebooks/01_explore.ipynb) · [model analysis](notebooks/02_model.ipynb)
 
@@ -61,8 +67,44 @@ Data quality (from `sql/analysis/08_data_quality.sql`):
    - **Target:** fatal or serious injury (SEVERITY 1–2) vs other injury (SEVERITY 3). The published data covers injury crashes only (the handful of non-injury rows are dropped).
    - **Features:** only conditions present before or at the moment of the crash (speed limit, light, road layout, weather, who and what was involved). Outcome columns are blocked by an automated leakage test.
    - **Models:** base-rate baseline, logistic regression (interpretable odds ratios) and gradient boosting (HistGradientBoosting).
-   - **Evaluation:** temporal split; ROC-AUC, PR-AUC, Brier score and calibration; decision threshold chosen on validation data only; permutation importance; subgroup checks (urban vs rural, time of day).
+   - **Evaluation:** temporal split; ROC-AUC, PR-AUC, Brier score (average squared error of the probabilities) and calibration; decision threshold chosen on validation data only; permutation importance; subgroup checks (urban vs rural, time of day).
 4. **Dashboard** (`dashboard/app.py`): interactive Streamlit app; CSV extracts for Power BI or Tableau via `crashrisk export`.
+
+## Tools
+
+**Data and SQL**
+
+| Tool | What it does here |
+|---|---|
+| Python | Main language: the pipeline, the models and the dashboard |
+| SQL | Cleans the raw data, builds the one-row-per-crash table and answers each analysis question |
+| DuckDB | The database. It runs the SQL from a single local file, with no server to set up |
+| pandas, NumPy | Handle tables and numbers between the SQL and the models |
+| Requests | Downloads the raw files from the government open data site |
+
+**Modelling**
+
+| Tool | What it does here |
+|---|---|
+| scikit-learn | Prepares the features, trains the baseline, logistic regression and gradient boosting models, and scores them |
+| joblib | Saves the trained models so they can be reused |
+
+**Charts and dashboard**
+
+| Tool | What it does here |
+|---|---|
+| Matplotlib | Charts in the notebooks and reports |
+| Streamlit | Turns the Python code into the interactive dashboard, hosted on Streamlit Community Cloud |
+| Altair | The interactive charts inside the dashboard |
+| Parquet (PyArrow) | A small, fast data file, so the online dashboard works without the full database |
+
+**Working and checking**
+
+| Tool | What it does here |
+|---|---|
+| Jupyter, VS Code | Notebooks for exploring the data and explaining the results |
+| pytest | 20 automated tests, including one that stops the model seeing the answer |
+| Git, GitHub | Track every change and share the project |
 
 ## Reproduce
 
@@ -93,7 +135,7 @@ pytest                             # 20 tests, run on synthetic data
 ```
 ├── sql/
 │   ├── build/            # 00 lookups → 01 clean tables → 02 model table
-│   └── analysis/         # one EDA query per file (also exported for BI tools)
+│   └── analysis/         # one analysis query per file (also exported for Power BI / Tableau)
 ├── src/crashrisk/
 │   ├── config.py         # paths, data URLs, feature sets, split years, leakage list
 │   ├── download.py       # download + MANIFEST.json (provenance)

@@ -21,9 +21,10 @@ Percentages are the share of injury crashes that were fatal or serious ("serious
 ## Model
 
 - **Best model on validation:** gradient boosting
-- **Test ROC-AUC / PR-AUC (base rate):** 0.684 / 0.527 (0.346)
+- **ROC-AUC on the test years:** 0.684. This is the area under the receiver operating characteristic curve: the chance that the model ranks a random serious crash above a random minor one. 0.5 is guessing.
+- **PR-AUC on the test years:** 0.527. This is the area under the precision-recall curve: how well the model finds serious crashes without too many false alarms. Guessing scores 0.346.
 - **Top drivers (permutation importance):** motorcycle involved (0.051), number of vehicles in the crash (0.038), speed zone (0.038), older driver involved (0.020)
-- **Effect of adding crash-type features:** a small gain, to 0.700 / 0.546. Crash type is only known after the crash, so the pre-crash model is the main one.
+- **Effect of adding crash-type features:** a small gain, to 0.700 ROC-AUC and 0.546 PR-AUC. Crash type is only known after the crash, so the pre-crash model is the main one.
 - **My improvement and whether it helped:** I added road class. It made no real difference to the score (PR-AUC 0.527, against 0.527–0.529 in runs without it), but it led to finding 2 and helps explain why severity dips at 110 km/h: 86% of those crashes are on freeways.
 - **Where the model is weaker:** Melbourne CBD (ROC-AUC 0.603, only 488 crashes) and late at night (0.657), against 0.684 overall
 
