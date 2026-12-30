@@ -1,5 +1,7 @@
 # What makes a Victorian road crash serious?
 
+**[Live dashboard](https://vic-crash-severity.streamlit.app)** · [Full findings](reports/findings.md)
+
 **SQL + machine learning on 10+ years of open government crash data.** Which conditions make an injury crash more likely to be fatal or seriously injuring?
 
 ---
@@ -30,7 +32,9 @@ Gradient boosting did best, with a PR-AUC of 0.527 against a base rate of 0.346.
 
 ## Dashboard
 
-![Dashboard](reports/figures/dashboard.png)
+**[Open the live dashboard](https://vic-crash-severity.streamlit.app)**
+
+[![Dashboard](reports/figures/dashboard.png)](https://vic-crash-severity.streamlit.app)
 
 The dashboard has two tabs: one to filter and explore the crashes, and one with the full findings. It runs from a small extract in this repo (`dashboard/crashes.parquet`), so it works without downloading the raw data.
 
