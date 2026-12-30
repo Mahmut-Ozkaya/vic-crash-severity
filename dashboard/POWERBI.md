@@ -36,7 +36,7 @@ This writes CSVs to `data/processed/exports/`:
 
 1. Connect → Text file → `crashes.csv`.
 2. Calculated field `Serious Rate`: `SUM([Serious]) / COUNT([Accident No])`.
-3. Build the same views as above, combine them in a dashboard, then **File → Save to Tableau Public**. You get a public URL to put on your CV and in the README.
+3. Build the same views as above, combine them in a dashboard, then **File → Save to Tableau Public**. You get a public URL to share.
 
 Whichever tool you use, put the data attribution on the dashboard:
 *Source: Victoria Road Crash Data, Department of Transport and Planning, CC BY 4.0.*

@@ -40,7 +40,7 @@ WITH typed AS (
     FROM raw_accident
     WHERE NULLIF(trim(ACCIDENT_NO), '') IS NOT NULL
     -- If an ACCIDENT_NO appears twice, keep one copy. Notebook 01 counts how
-    -- often this happens: that's a data-quality finding worth reporting.
+    -- often this happens.
     QUALIFY row_number() OVER (PARTITION BY trim(ACCIDENT_NO) ORDER BY ACCIDENT_DATE) = 1
 )
 SELECT
@@ -147,7 +147,7 @@ FROM raw_vehicle;
 -- and ~3,150 crashes have rows that differ only in DEG_URBAN_NAME (e.g.
 -- MELB_URBAN vs MELBOURNE_CBD, RURAL_VICTORIA vs SMALL_TOWNS). We keep one row
 -- per crash, preferring the more specific (more urban) class so the choice is
--- deterministic. It's a judgement call: say so in your write-up.
+-- deterministic. This is a judgement call.
 -- ---------------------------------------------------------------------------
 CREATE OR REPLACE TABLE node AS
 SELECT

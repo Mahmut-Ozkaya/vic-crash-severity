@@ -119,7 +119,7 @@ CATEGORICAL_FEATURES = [
 
 # Describe what kind of crash happened. Useful for "which crash types are most
 # severe", but they're not pre-crash conditions, so they live in a separate
-# feature set. Compare the two sets in your write-up.
+# feature set.
 CRASH_TYPE_FEATURES = ["accident_type_desc", "dca_group"]
 
 FEATURE_SETS: dict[str, dict[str, list[str]]] = {

@@ -1,7 +1,7 @@
 -- 06_restraints.sql
 -- Vehicle occupants: injury outcome by seatbelt / helmet use.
 -- Caution: this is association, not causation, and restraint use may be recorded
--- more carefully at serious crashes. Mention both in your write-up.
+-- more carefully at serious crashes.
 -- In the Nov 2026 snapshot about 28% of all person rows had restraint use
 -- "Not known" (code 9), which is a big gap; check how it varies by severity.
 SELECT

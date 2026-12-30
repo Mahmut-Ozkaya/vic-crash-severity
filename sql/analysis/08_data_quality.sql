@@ -1,6 +1,5 @@
 -- 08_data_quality.sql
--- How much was dropped or is missing? Put these numbers in your README:
--- a reviewer trusts results more when you show what you checked.
+-- How much was dropped or is missing?
 SELECT 'raw accident rows' AS check_name, count(*)::BIGINT AS value FROM raw_accident
 UNION ALL SELECT 'distinct accident numbers (raw)', count(DISTINCT trim(ACCIDENT_NO)) FROM raw_accident
 UNION ALL SELECT 'crashes after cleaning', count(*) FROM accident

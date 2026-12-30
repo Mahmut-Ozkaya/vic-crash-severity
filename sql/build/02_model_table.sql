@@ -20,8 +20,7 @@ WITH people AS (
         max(CASE WHEN road_user_type IN (2, 4) AND age_group_lower >= 70
                  THEN 1 ELSE 0 END) AS has_older_driver,
         -- Seatbelt, child restraint or helmet not worn. Possible reporting bias:
-        -- police may check this more carefully at serious crashes. Discuss it
-        -- in your limitations.
+        -- police may check this more carefully at serious crashes.
         max(CASE WHEN helmet_belt_worn IN (2, 4, 7) THEN 1 ELSE 0 END) AS any_unrestrained
     FROM person
     GROUP BY accident_no

@@ -1,7 +1,7 @@
 -- 07_lga_hotspots.sql
 -- Fatal/serious crashes by local government area (LGA), last 5 full years.
--- Raw counts favour big LGAs. Stretch goal: join ABS population or road-length
--- data to get rates per 100,000 people (see PLAN.md).
+-- Raw counts favour big LGAs. A fair comparison would need exposure data,
+-- such as vehicle kilometres travelled.
 WITH recent AS (
     SELECT * FROM model_table
     WHERE year BETWEEN (SELECT max(year) FROM model_table) - 5

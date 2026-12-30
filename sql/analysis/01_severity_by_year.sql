@@ -1,7 +1,6 @@
 -- 01_severity_by_year.sql
 -- Injury crashes per year, split by severity, with the share that were fatal or serious.
--- Look for: a trend, a COVID dip in 2020-21, and whether the latest year is
--- incomplete (the data is published with a lag of about 7 months).
+-- The latest year is incomplete (the data is published with a lag of about 7 months).
 SELECT
     year,
     count(*) AS crashes,

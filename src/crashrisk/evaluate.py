@@ -34,7 +34,7 @@ from sklearn.metrics import (
 
 def pick_threshold(y_true: np.ndarray, proba: np.ndarray) -> float:
     """Threshold that maximises F1 on the given (validation) data.
-    You could instead pick one for a target recall; say why in your write-up."""
+    A target recall would be another reasonable choice."""
     precision, recall, thresholds = precision_recall_curve(y_true, proba)
     f1 = 2 * precision * recall / np.clip(precision + recall, 1e-12, None)
     return float(thresholds[np.nanargmax(f1[:-1])])
