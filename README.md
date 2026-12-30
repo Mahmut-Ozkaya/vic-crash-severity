@@ -32,6 +32,10 @@ Gradient boosting did best, with a PR-AUC of 0.527 against a base rate of 0.346.
 
 ![Dashboard](reports/figures/dashboard.png)
 
+The dashboard has two tabs: one to filter and explore the crashes, and one with the full findings. It runs from a small extract in this repo (`dashboard/crashes.parquet`), so it works without downloading the raw data.
+
+More detail: [full findings](reports/findings.md) · [data exploration](notebooks/01_explore.ipynb) · [model analysis](notebooks/02_model.ipynb)
+
 ## Data
 
 [Victoria Road Crash Data](https://opendata.transport.vic.gov.au/dataset/victoria-road-crash-data) from the Department of Transport and Planning: every crash reported to Victoria Police that resulted in injury, from 2012 onwards, published monthly with a lag of about 7 months. Licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

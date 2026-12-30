@@ -1,0 +1,5 @@
+# Only what the hosted dashboard needs (Streamlit Community Cloud reads this file).
+streamlit>=1.50
+altair>=5
+pandas>=2
+pyarrow
