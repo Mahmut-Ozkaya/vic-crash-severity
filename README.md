@@ -2,27 +2,27 @@
 
 **[Live dashboard](https://vic-crash-severity.streamlit.app)** · [Full findings](reports/findings.md) · [Tools](#tools)
 
-**SQL + machine learning on 10+ years of open government crash data.** Which conditions make an injury crash more likely to be fatal or seriously injuring?
+When a road crash injures someone in Victoria, what makes it more likely to be fatal or serious? In this project we go through more than 10 years of open government crash data to find out, using SQL to clean and explore it and machine learning to see which conditions matter the most.
 
 ---
 
 ## Key findings
 
-"Serious" means fatal or serious injury. Figures cover 2012–2025 and show associations, not causes.
+Here "serious" means that at least one person was killed or seriously injured. The figures cover 2012–2025, and they show what tends to go together rather than what causes what.
 
-1. **Higher speed zones have more serious crashes.** Half of injury crashes in 100 km/h zones were fatal or serious (50.2%), compared with about a third in 50 km/h zones (34.8%). This supports lowering limits where possible and enforcing the ones already there.
-2. **Road type matters as well as speed.** In 100 km/h zones, 40.3% of freeway crashes were serious, compared with 53.5% on other roads. Better road infrastructure may keep drivers safer even at the same limit.
-3. **Motorcycle crashes are much more often serious.** 49.0% of crashes involving a motorcycle were serious, compared with 35.6% of the rest, and it was the model's strongest predictor. This makes a case for campaigns on how dangerous motorcycle crashes are.
-4. **Late-night crashes are more often serious.** 48.9% of crashes between midnight and 6am were serious, compared with 35–40% at other times, and the gap holds in low, medium and high speed zones. More late-night public transport could give people an alternative to driving. The data can't show whether alcohol, fatigue or something else is behind it.
-5. **The 2017–18 jump in severity is probably not more danger.** The serious share rose from 38.5% in 2016 to 45.1% in 2018, but the number of serious crashes fell slightly (6,072 to 5,760). Minor crashes fell much more (9,707 to 7,005), and the drop was far bigger where police didn't attend the scene (43%) than where they did (19%). This suggests a change in how crashes were recorded, possibly a policy change, rather than more dangerous roads.
+1. **Higher speed zones have more serious crashes.** If we look at 100 km/h zones, half of the injury crashes were fatal or serious (50.2%), whereas in 50 km/h zones it was about a third (34.8%). So I think it makes sense to lower speed limits where possible, and to keep enforcing the limits we already have.
+2. **Road type matters as well as speed.** If we keep the speed limit at 100 km/h and only change the type of road, 40.3% of freeway crashes were serious, compared with 53.5% on other roads. Since the limit is the same, this suggests that better road infrastructure may help keep drivers safer.
+3. **Motorcycle crashes are much more often serious.** When a motorcycle was involved, 49.0% of crashes were serious, compared with 35.6% of the rest, and it was also the feature our model relied on the most. So I think there is a good case for a campaign on just how dangerous motorcycle crashes can be.
+4. **Late-night crashes are more often serious.** Between midnight and 6am, 48.9% of crashes were serious, compared with 35–40% at other times. This could have just been people driving faster on emptier roads, but the gap is still there when we look at low, medium and high speed zones separately. More public transport late at night could give people an alternative to driving, although our data can't tell us whether alcohol, fatigue or something else is behind it.
+5. **The 2017–18 jump in severity is probably not more danger.** The serious share rose from 38.5% in 2016 to 45.1% in 2018, which looks alarming at first. However, the number of serious crashes actually fell slightly (6,072 to 5,760), and it was the minor crashes that fell the most (9,707 to 7,005). If we then split these by whether police attended the scene, minor crashes fell by 43% where they didn't attend and only 19% where they did. To me this indicates a change in how crashes were recorded, maybe a policy change, rather than the roads becoming more dangerous.
 
 ![Severity by speed zone](reports/figures/eda_speed_zone.png)
 
 ## Model results
 
-Trained on crashes up to 2020, decision threshold tuned on 2021–22, evaluated on 2023 onwards (a temporal split: the model is always tested on years it has never seen).
+If a road authority used this model, it would be used on future crashes, so I wanted to test it in the same way. The model learns from crashes up to 2020, we choose the decision threshold on 2021–22, and then we test it on 2023–2025, which are years it has never seen. If we had mixed the years randomly instead, the model could have been rewarded for picking up quirks of unusual years such as 2017–18 or 2020.
 
-What the scores mean:
+Before we look at the results, this is what the scores mean:
 
 - **ROC-AUC** (area under the receiver operating characteristic curve): the chance that the model ranks a random serious crash above a random minor one. 0.5 is guessing.
 - **PR-AUC** (area under the precision-recall curve): how well it finds serious crashes without too many false alarms. Guessing scores the base rate, 0.346.
@@ -34,7 +34,7 @@ What the scores mean:
 | logistic regression | 0.664 | 0.504 | 0.851 | 0.397 |
 | gradient boosting | 0.684 | 0.527 | 0.821 | 0.423 |
 
-Gradient boosting did best, with a PR-AUC of 0.527 against a base rate of 0.346. At the chosen threshold it catches 82% of serious crashes, but only 42% of the crashes it flags turn out to be serious.
+Gradient boosting did the best, with a PR-AUC of 0.527 where guessing would give 0.346, so it is a clear improvement but still far from perfect. At the threshold we chose it catches 82% of the serious crashes, but only 42% of the crashes it flags turn out to be serious. So I would not use it on its own yet, since a lot of effort would go into false alarms.
 
 ## Dashboard
 
@@ -42,7 +42,7 @@ Gradient boosting did best, with a PR-AUC of 0.527 against a base rate of 0.346.
 
 [![Recording of the dashboard being filtered. Click to open the live version.](reports/figures/dashboard.gif)](https://vic-crash-severity.streamlit.app)
 
-*Click the recording to use the dashboard yourself.* It has three tabs: explore the crashes, read the full findings, and see the tools used. It runs from a small extract in this repo (`dashboard/crashes.parquet`), so it works without downloading the raw data.
+If you click the recording, it will open the live dashboard so you can try it yourself. It has three tabs, where you can explore the crashes, read the full findings and see the tools I used. It runs from a small extract in this repo (`dashboard/crashes.parquet`), so there is no need to download the raw data.
 
 More detail: [full findings](reports/findings.md) · [data exploration](notebooks/01_explore.ipynb) · [model analysis](notebooks/02_model.ipynb)
 
@@ -54,10 +54,10 @@ Tables used: `accident` (one row per crash), `person`, `vehicle`, `node` (locati
 
 Data quality (from `sql/analysis/08_data_quality.sql`):
 
-- 202,297 crashes loaded, with no duplicates. 4 non-injury crashes were dropped, leaving 202,293.
-- 200,093 crashes had more than one location row, so one was kept for each. Where the area type disagreed (3,148 crashes), the more urban one was used.
-- 7.5% of crashes have no usable speed limit. They are kept, and the models handle the gap.
-- Seatbelt or helmet use is not known for 130,820 people.
+- We start with 202,297 crashes and there are no duplicates. I dropped the 4 crashes where nobody was injured, which leaves us with 202,293.
+- 200,093 crashes had more than one location row, so I kept one row for each. If the rows disagreed on the type of area (3,148 crashes), I kept the more urban one.
+- 7.5% of crashes have no usable speed limit. I kept these, since the models can handle a missing value and dropping them would lose a lot of data.
+- We don't know whether a seatbelt or helmet was worn for 130,820 people.
 
 ## Approach
 
@@ -71,6 +71,8 @@ Data quality (from `sql/analysis/08_data_quality.sql`):
 4. **Dashboard** (`dashboard/app.py`): interactive Streamlit app; CSV extracts for Power BI or Tableau via `crashrisk export`.
 
 ## Tools
+
+These are the tools I used and what each one does in this project.
 
 **Data and SQL**
 
@@ -156,16 +158,16 @@ pytest                             # 20 tests, run on synthetic data
 
 ## Limitations
 
-1. **No exposure data.** There are no traffic volumes or kilometres travelled, so this shows how serious crashes are, not how likely they are.
-2. **Missing causes.** Alcohol, fatigue and actual travel speed are not in the data used.
-3. **Uneven recording.** Seatbelt or helmet use is unknown for about 131,000 people, and light condition is unknown more often in minor crashes (3.7%) than serious ones (1.2%).
-4. **Possible change over time.** The 2017–18 drop in minor crashes looks like a recording change (see finding 5), but I found no official explanation. The model was trained on those years.
-5. **Associations only.** The model cannot show what causes a crash to be serious.
+1. **No exposure data.** We don't know how much traffic each road has or how far people drive, so we can say how serious a crash is likely to be, but not how likely a crash is to happen.
+2. **Missing causes.** Alcohol, fatigue and the actual speed of the vehicles aren't in the data I used, so we can't tell which of them is behind a pattern such as the late-night one.
+3. **Uneven recording.** Seatbelt or helmet use is unknown for about 131,000 people, and the light condition is unknown more often in minor crashes (3.7%) than in serious ones (1.2%), so less serious crashes may simply have less detail written down.
+4. **Possible change over time.** The drop in minor crashes in 2017–18 looks like a recording change (see finding 5), but I couldn't find an official explanation. Since the model was trained on those years, it may have picked up some of this.
+5. **Associations only.** We can see what tends to go with serious crashes, but this doesn't tell us what causes them.
 
 ## Next steps
 
-1. Ask the Department of Transport and Planning whether crash recording changed between 2017 and mid-2019.
-2. Add traffic volumes to compare crash risk between areas, not just severity.
+1. I would ask the Department of Transport and Planning whether the way crashes are recorded changed between 2017 and mid-2019, since that would settle the question in finding 5.
+2. I would add traffic volumes, so that we could compare how likely crashes are in different areas and not only how serious they are.
 
 ---
 

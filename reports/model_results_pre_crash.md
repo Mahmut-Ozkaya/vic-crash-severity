@@ -18,4 +18,4 @@ Threshold chosen on the validation set (max F1), then applied unchanged to test.
 |---|---:|---:|---:|---:|---:|---:|
 | baseline_prior | 0.500 | 0.346 | 0.2282 | 0.346 | 1.000 | 0.514 |
 | logistic_regression | 0.664 | 0.504 | 0.2106 | 0.397 | 0.851 | 0.541 |
-| gradient_boosting | 0.685 | 0.528 | 0.2056 | 0.426 | 0.816 | 0.560 |
+| gradient_boosting | 0.684 | 0.527 | 0.2059 | 0.423 | 0.821 | 0.558 |
