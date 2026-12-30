@@ -17,5 +17,5 @@ Threshold chosen on the validation set (max F1), then applied unchanged to test.
 | model | ROC-AUC | PR-AUC | Brier | precision | recall | F1 |
 |---|---:|---:|---:|---:|---:|---:|
 | baseline_prior | 0.500 | 0.346 | 0.2282 | 0.346 | 1.000 | 0.514 |
-| logistic_regression | 0.690 | 0.532 | 0.2047 | 0.434 | 0.798 | 0.562 |
-| gradient_boosting | 0.702 | 0.546 | 0.2016 | 0.437 | 0.814 | 0.569 |
+| logistic_regression | 0.689 | 0.531 | 0.2049 | 0.444 | 0.766 | 0.562 |
+| gradient_boosting | 0.700 | 0.546 | 0.2020 | 0.435 | 0.814 | 0.567 |

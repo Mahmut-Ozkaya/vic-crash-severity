@@ -8,33 +8,31 @@
 
 ## Key findings
 
-<!-- TODO: 3-5 findings, each with a number. Specific beats vague. Format:
-**Finding in plain English.** One sentence of evidence with the number. One sentence on why it matters. -->
+"Serious" means fatal or serious injury. Figures cover 2012–2025 and show associations, not causes.
 
-1. **TODO.** e.g. *Crashes in 100 km/h zones are about N times as likely to be fatal or serious as crashes in 50 km/h zones (X% vs Y%).*
-2. **TODO.**
-3. **TODO.**
+1. **Higher speed zones have more serious crashes.** Half of injury crashes in 100 km/h zones were fatal or serious (50.2%), compared with about a third in 50 km/h zones (34.8%). This supports lowering limits where possible and enforcing the ones already there.
+2. **Road type matters as well as speed.** In 100 km/h zones, 40.3% of freeway crashes were serious, compared with 53.5% on other roads. Better road infrastructure may keep drivers safer even at the same limit.
+3. **Motorcycle crashes are much more often serious.** 49.0% of crashes involving a motorcycle were serious, compared with 35.6% of the rest, and it was the model's strongest predictor. This makes a case for campaigns on how dangerous motorcycle crashes are.
+4. **Late-night crashes are more often serious.** 48.9% of crashes between midnight and 6am were serious, compared with 35–40% at other times, and the gap holds in low, medium and high speed zones. More late-night public transport could give people an alternative to driving. The data can't show whether alcohol, fatigue or something else is behind it.
+5. **The 2017–18 jump in severity is probably not more danger.** The serious share rose from 38.5% in 2016 to 45.1% in 2018, but the number of serious crashes fell slightly (6,072 to 5,760). Other-injury crashes fell much more (9,707 to 7,005), which may mean minor crashes were recorded differently. A rising percentage can mislead without the counts behind it.
 
-<!-- TODO: add your best 1-2 figures, e.g.
-![Severity by speed zone](reports/figures/eda_speed_zone.png) -->
+![Severity by speed zone](reports/figures/eda_speed_zone.png)
 
 ## Model results
 
 Trained on crashes up to 2020, decision threshold tuned on 2021–22, evaluated on 2023 onwards (a temporal split: the model is always tested on years it has never seen).
 
-<!-- TODO: paste the table from reports/model_results_pre_crash.md -->
-
 | model | ROC-AUC | PR-AUC | recall | precision |
 |---|---:|---:|---:|---:|
-| baseline (base rate) | 0.500 | TODO | TODO | TODO |
-| logistic regression | TODO | TODO | TODO | TODO |
-| gradient boosting | TODO | TODO | TODO | TODO |
+| baseline (base rate) | 0.500 | 0.346 | 1.000 | 0.346 |
+| logistic regression | 0.664 | 0.504 | 0.851 | 0.397 |
+| gradient boosting | 0.684 | 0.527 | 0.821 | 0.423 |
 
-<!-- TODO: one or two sentences interpreting the results. Compare PR-AUC to the base rate. -->
+Gradient boosting did best, with a PR-AUC of 0.527 against a base rate of 0.346. At the chosen threshold it catches 82% of serious crashes, but only 42% of the crashes it flags turn out to be serious.
 
 ## Dashboard
 
-<!-- TODO: screenshot of the Streamlit (or Power BI / Tableau) dashboard, and a link if published. -->
+![Dashboard](reports/figures/dashboard.png)
 
 ## Data
 

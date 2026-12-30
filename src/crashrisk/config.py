@@ -88,7 +88,7 @@ REQUIRED_TABLES = list(REQUIRED_COLUMNS)
 # Columns the SQL uses if present. If a file lacks one, db.py adds it as an
 # empty column and the SQL falls back to the lookup tables in 00_lookups.sql.
 OPTIONAL_COLUMNS: dict[str, list[str]] = {
-    "accident": ["ACCIDENT_TYPE_DESC", "DCA_DESC", "ROAD_GEOMETRY_DESC", "POLICE_ATTEND"],
+    "accident": ["ACCIDENT_TYPE_DESC", "DCA_DESC", "ROAD_GEOMETRY_DESC", "POLICE_ATTEND", "RMA"],
     "person": ["INJ_LEVEL_DESC", "ROAD_USER_TYPE_DESC"],
     "vehicle": ["VEHICLE_TYPE_DESC"],
     "road_surface_cond": ["SURFACE_COND_DESC", "SURFACE_COND_SEQ"],
@@ -114,6 +114,7 @@ BINARY_FEATURES = [
 
 CATEGORICAL_FEATURES = [
     "time_of_day", "light_condition_desc", "road_geometry_desc", "node_type", "deg_urban_name",
+    "road_class",
 ]
 
 # Describe what kind of crash happened. Useful for "which crash types are most

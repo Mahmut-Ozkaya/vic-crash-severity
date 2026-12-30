@@ -78,6 +78,7 @@ SELECT
     a.speed_zone_kmh,
     a.light_condition_desc,
     a.road_geometry_desc,
+    a.road_class,
     COALESCE(n.node_type, 'Unknown') AS node_type,
     COALESCE(n.deg_urban_name, 'Unknown') AS deg_urban_name,
     COALESCE(s.surface_not_dry, 0) AS surface_not_dry,

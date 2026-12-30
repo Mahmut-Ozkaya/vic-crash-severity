@@ -28,6 +28,7 @@ WITH typed AS (
         TRY_CAST(LIGHT_CONDITION AS INTEGER) AS light_condition,
         TRY_CAST(ROAD_GEOMETRY AS INTEGER) AS road_geometry,
         NULLIF(trim(ROAD_GEOMETRY_DESC), '') AS road_geometry_desc_raw,
+        COALESCE(NULLIF(trim(RMA), ''), 'Unknown') AS road_class,
         TRY_CAST(SEVERITY AS INTEGER) AS severity,
         TRY_CAST(SPEED_ZONE AS INTEGER) AS speed_zone_code,
         TRY_CAST(NO_OF_VEHICLES AS INTEGER) AS no_of_vehicles,
@@ -96,7 +97,8 @@ SELECT
     t.no_persons_inj_2,
     t.no_persons_inj_3,
     t.no_persons_not_inj,
-    t.police_attend
+    t.police_attend,
+    t.road_class
 FROM typed t
 LEFT JOIN lkp_accident_type lat ON lat.accident_type = t.accident_type
 LEFT JOIN lkp_light_condition llc ON llc.light_condition = t.light_condition
